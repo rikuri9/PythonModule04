@@ -12,8 +12,9 @@ def main() -> None:
     try:
         archive: typing.IO[str] = open(file_name)
         try:
+            content = archive.read()
             print("---")
-            print(archive.read())
+            print(content)
             print("---")
         except (OSError, UnicodeError) as e:
             print(f"Error reading file '{file_name}': {e}")
